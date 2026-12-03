@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Opening Obsidian…</title>
+<style>body{font:16px -apple-system,sans-serif;max-width:32em;margin:4em auto;padding:0 1em;color:#333}a{color:#7c3aed}</style>
+</head>
+<body>
+<p id="msg">Opening Obsidian…</p>
+<p><a id="go" href="#" hidden>Open in Obsidian</a></p>
+<script>
+// The obsidian:// target travels in the #fragment, which browsers never send to the server.
+(function () {
+  var raw = location.hash.slice(1);
+  var target = "";
+  try { target = decodeURIComponent(raw); } catch (e) { target = raw; }
+  var msg = document.getElementById("msg"), go = document.getElementById("go");
+  if (!/^obsidian:\/\//i.test(target)) { msg.textContent = "This link doesn't contain an Obsidian address."; return; }
+  go.href = target; go.hidden = false;
+  msg.textContent = "Opening Obsidian… If nothing happens, click the link below.";
+  location.replace(target);
+})();
+</script>
+</body>
+</html>
